@@ -1,89 +1,42 @@
 These are useful shortcuts for servers commonly used with the Hub.  Put them in your .ssh/config file.
 ```
-Host utility
-	Hostname utility01.util.pdx.prod
-Host jenkins
-	Hostname ops-jenkins01.cloud-east.dev
-Host sss1
-    Hostname sss01.eventing.cloud-east.prod
-Host sss2
-    Hostname sss02.eventing.cloud-east.prod
-Host sss3
-   Hostname sss03.eventing.cloud-east.prod
-Host cwt1
-    Hostname cwt-24-hr-email01.cloud-east.prod
-Host cwt2
-    Hostname cwt-24-hr-email02.cloud-east.prod
-Host cwt3
-    Hostname cwt-24-hr-email03.cloud-east.prod
-Host e1
-    Hostname eventing01.eventing.pdx.prod
-Host e2
-    Hostname eventing02.eventing.pdx.prod
-Host e3
-    Hostname eventing03.eventing.pdx.prod
-Host data1
-    Hostname data01.collection.pdx.prod
-Host data2
-    Hostname data02.collection.pdx.prod
-Host data3
-    Hostname data03.collection.pdx.prod
-Host datadev1
-    Hostname pinbone.dev.pdx.office
-Host datadev2
-    Hostname wedgebone.legacy.pdx.office
-Host datadev3
-    Hostname frog-legs.legacy.pdx.office
-Host syslog
-	Hostname syslog.util.pdx.prod
-Host h1p
-        Hostname hub-01.cloud-east.prod
-Host h2p
-        Hostname hub-02.cloud-east.prod
-Host h3p
-        Hostname hub-03.cloud-east.prod
-Host hz1p
-        Hostname hub-zk-01.cloud-east.prod
-Host hz2p
-        Hostname hub-zk-02.cloud-east.prod
-Host hz3p
-        Hostname hub-zk-03.cloud-east.prod
-Host h1s
-	Hostname hub-01.cloud-east.staging
-Host h2s
-        Hostname hub-02.cloud-east.staging
-Host h3s
-        Hostname hub-03.cloud-east.staging
-
-Host h1sdata
-    Hostname hub-data-qa-01.cloud-east.staging
-Host h2sdata
-    Hostname hub-data-qa-02.cloud-east.staging
-
-Host hz1s
-        Hostname hub-zk-01.cloud-east.staging
-Host hz2s
-        Hostname hub-zk-02.cloud-east.staging
-Host hz3s
-        Hostname hub-zk-03.cloud-east.staging
-Host h1d
-        Hostname hub-01.cloud-east.dev
-Host h2d
-        Hostname hub-02.cloud-east.dev
-Host h3d
-        Hostname hub-03.cloud-east.dev
-Host eh1d
-	Hostname encrypted-hub-01.cloud-east.dev
-Host eh2d
-        Hostname encrypted-hub-02.cloud-east.dev
-Host eh3d
-        Hostname encrypted-hub-03.cloud-east.dev
+Host h21d
+    Hostname hub-v2-01.cloud-east.dev
+Host h22d
+    Hostname hub-v2-02.cloud-east.dev
+Host h23d
+    Hostname hub-v2-03.cloud-east.dev
+Host h2c1d
+    Hostname hub-v2-cache-01.cloud-east.dev
+Host h2c2d
+    Hostname hub-v2-cache-02.cloud-east.dev
+Host h2c3d
+    Hostname hub-v2-cache-03.cloud-east.dev
 Host hz1d
         Hostname hub-zk-01.cloud-east.dev
 Host hz2d
         Hostname hub-zk-02.cloud-east.dev
 Host hz3d
         Hostname hub-zk-03.cloud-east.dev
+Host utility
+	Hostname utility01.util.pdx.prod
+Host jenkins
+	Hostname ops-jenkins01.cloud-east.dev
+Host syslog
+	Hostname syslog.util.pdx.prod
+
+Host hz1p
+        Hostname hub-zk-01.cloud-east.prod
+Host hz2p
+        Hostname hub-zk-02.cloud-east.prod
+Host hz3p
+        Hostname hub-zk-03.cloud-east.prod
+Host hz1s
+        Hostname hub-zk-01.cloud-east.staging
+Host hz2s
+        Hostname hub-zk-02.cloud-east.staging
+Host hz3s
+        Hostname hub-zk-03.cloud-east.staging
 Host hntd
 	Hostname hub-node-tester.cloud-east.dev 
 Host hnts
