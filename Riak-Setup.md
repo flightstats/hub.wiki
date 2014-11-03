@@ -13,6 +13,7 @@ sudo apt-get install riak=2.0.1-1
 ## Storage
 * Attach EBS SSD volume to /ebs
 * Create folder /etc/riak owned by the riak user
+* Configure in /etc/fstab with options `defaults,nofail,data=writeback,barrier=0`
 
 ## Configuration
 Edit /etc/riak/riak.conf (use ip addresses if FQDN doesn’t work)
