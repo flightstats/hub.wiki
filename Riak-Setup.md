@@ -36,11 +36,11 @@ sudo riak ping
 ```
 sudo riak start
 sudo riak-admin cluster join riak@<node1>
-sudo riak-admin cluster plan 
 ```
 
-### Once after all nodes are "planned"
+### Once after all nodes are "joined"
 ```
+sudo riak-admin cluster plan 
 sudo riak-admin cluster commit
 sudo riak-admin status | grep ring_members
 ```
