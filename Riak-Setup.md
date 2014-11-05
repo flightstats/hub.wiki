@@ -19,7 +19,7 @@ sudo apt-get install riak=2.0.1-1
 ## Configuration
 Edit /etc/riak/riak.conf (use ip addresses if FQDN doesn’t work)
 ```
-platform_data_dir = /abs/riak
+platform_data_dir = /ebs/riak
 storage_backend = leveldb
 listener.http.internal = <FQDN>:8098
 listener.protobuf.internal = <FQDN>:8087
