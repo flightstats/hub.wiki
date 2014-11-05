@@ -26,6 +26,14 @@ listener.protobuf.internal = <FQDN>:8087
 nodename = riak@<FQDN>
 ```
 
+Verify that the open file limit is > 65536 with `ulimit -n`
+If not, add these lines to /etc/security/limits.conf , and restart your ssh session.
+
+```
+*		 soft 	 nofile		131072
+*		 hard	 nofile		131072
+```
+
 ## Starting the cluster
 ### First Node
 ```
