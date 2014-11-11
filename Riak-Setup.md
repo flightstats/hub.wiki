@@ -17,8 +17,8 @@ sudo apt-get install riak=2.0.1-1
 * reboot for disk options to take affect
 
 * Follow directions for "Virtual Memory Subsystem" 
-** http://docs.basho.com/riak/latest/ops/tuning/aws/#Operating-System
-** http://docs.basho.com/riak/latest/ops/tuning/linux/#Storage-and-File-System-Tuning
+* http://docs.basho.com/riak/latest/ops/tuning/aws/#Operating-System
+* http://docs.basho.com/riak/latest/ops/tuning/linux/#Storage-and-File-System-Tuning
 
 ## Configuration
 Edit /etc/riak/riak.conf (use ip addresses if FQDN doesn’t work)
