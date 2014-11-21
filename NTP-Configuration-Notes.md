@@ -33,7 +33,13 @@ Edit /etc/ntp.conf
 ------------------
 Edit ntp.conf to make the nodes peers.
 
-https://blog.logentries.com/2014/03/synchronizing-clocks-in-a-cassandra-cluster-pt-2-solutions/
+config for hub-v2-01.cloud-east.dev
+```
+server 10.1.11.5 iburst 
+server 10.11.11.5 iburst prefer
+peer hub-v2-02.cloud-east.dev iburst
+peer hub-v2-03.cloud-east.dev iburst
+```
 
 ```
 bcorliss@hub-v2-03.cloud-east.dev:~$ sudo service ntp restart
@@ -42,5 +48,8 @@ bcorliss@hub-v2-03.cloud-east.dev:~$ sudo service ntp restart
 bcorliss@hub-v2-03.cloud-east.dev:~$ ntpq -p
      remote           refid      st t when poll reach   delay   offset  jitter
 ==============================================================================
-*utility01.util. 91.189.94.4      3 u    1   64    1  107.270   -0.283   3.394
++utility01.util. 91.189.94.4      3 u   24  128  377  107.426    0.288   0.396
+*ns2.cloud-east. 10.1.11.5        4 u   79  128  377    0.884    0.185   0.276
++hub-v2-03.cloud 10.11.11.5       5 u   77  128  376    0.270    0.103   0.106
+-hub-v2-02.cloud 10.11.11.5       5 u   67  128  276    0.279   -0.435   0.781
 ```
