@@ -18,7 +18,12 @@ request subnet-mask, broadcast-address, time-offset, routers,
         dhcp6.name-servers;
 ```
 
-**Restart dhclient**
+**Delete Files and Restart dhclient**
+Delete existing:
+  /var/lib/ntp/ntp.conf.dhcp
+  /etc/dhcp/dhclient-exit-hooks.d/ntp
+  /etc/dhcp/dhclient-exit-hooks.d/ntpdate
+
 ```
 bcorliss@hub-v2-03.cloud-east.dev:/etc$ sudo dhclient eth0
 RTNETLINK answers: File exists
@@ -27,8 +32,6 @@ RTNETLINK answers: File exists
  * Starting NTP server ntpd
    ...done.
 ```
-
-Delete existing config file at /var/lib/ntp/ntp.conf.dhcp
 
 Edit /etc/ntp.conf
 ------------------
