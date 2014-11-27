@@ -1,7 +1,6 @@
 NTP and Hub v2
 ==============
-In Hub v2, we use time for the KV key. It is imperative that the time between the hub nodes be well aligned so that
-inserts are written and represented in write time order.
+In Hub v2, we use time for the KV key. It is imperative that the time between the hub nodes be well aligned so that sequential inserts are written and represented in write time order.
 
 **Modify dhcp config to allow changes to NTP**
 
@@ -28,6 +27,8 @@ RTNETLINK answers: File exists
  * Starting NTP server ntpd
    ...done.
 ```
+
+Delete existing config file at /var/lib/ntp/ntp.conf.dhcp
 
 Edit /etc/ntp.conf
 ------------------
