@@ -20,9 +20,11 @@ request subnet-mask, broadcast-address, time-offset, routers,
 
 **Delete Files and Restart dhclient**
 Delete existing:
-  /var/lib/ntp/ntp.conf.dhcp
-  /etc/dhcp/dhclient-exit-hooks.d/ntp
-  /etc/dhcp/dhclient-exit-hooks.d/ntpdate
+```
+  sudo rm /var/lib/ntp/ntp.conf.dhcp
+  sudo rm /etc/dhcp/dhclient-exit-hooks.d/ntp
+  sudo rm /etc/dhcp/dhclient-exit-hooks.d/ntpdate
+```
 
 ```
 bcorliss@hub-v2-03.cloud-east.dev:/etc$ sudo dhclient eth0
