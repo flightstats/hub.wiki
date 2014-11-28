@@ -14,8 +14,9 @@
 * minimum 3 instances, must be odd number
 * HVM or PV (tbd)
 * m3.medium (m1.small in dev)
-* 15GB attached EBS SSD volume mounted at /ebs
 * IAM roles for Triforce builds
+* 15GB attached EBS SSD volume mounted at /ebs
+* create folder /ebs/zookeeper owned by the ubuntu user
 
 ## Hub configuration
 * in hubv2/triforce/template_context, create a new <env>.yaml file 
