@@ -4,9 +4,10 @@
 * typically 3 instances named hub-v2-<id>.cloud-<location>.<env>
 * HVM or PV (tbd)
 * m3.medium or c3.large (tbd)
-* 100GB attached EBS SSD volume mounted at /ebs
-* hub user
 * IAM roles for items in S3, DynamoDB and Triforce builds
+* hub user
+* 100GB attached EBS SSD volume mounted at /ebs
+* create folder /ebs/spoke owned by the hub user
 
 ### ZooKeeper Cluster
 * existing cluster may be re-used across dev or staging
