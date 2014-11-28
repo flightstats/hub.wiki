@@ -26,11 +26,10 @@
 *    newrelic.yml.jinja create new application environment
 *    <env>.yaml file name in template_context needs to match application environment in newrelic.yml.jinja
 
-
-TODO:
-Add the environment to Jenkins parameter for deploy
-Try deploy via Jenkins
-
+## Deployment
+* Add the environment as a parameter for [Jenkins deploy](http://ops-jenkins01.cloud-east.dev/view/hub-v2/job/hub-v2-deploy/)
+* Add the Jenkins user's public ssh key to each instance in the utility user's authorized keys.
+* Log into Jenkins instance and verify ssh utility@hub-v2-<id>.cloud-<location>.<env>
 
 Install zoo keeper
 ------------------
