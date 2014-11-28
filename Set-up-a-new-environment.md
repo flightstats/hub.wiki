@@ -1,6 +1,5 @@
 # Hub-V2 & Zookeeper Manual Install Process
 
-## Request new instances from IT
 ### Hub Instances
 * typically 3 instances named hub-v2-<id>.cloud-<location>.<env>
 * HVM or PV (tbd)
@@ -19,13 +18,13 @@
 
 ## Hub configuration
 * in hubv2/triforce/template_context, create a new <env>.yaml file 
-** modify zookeeper connection to aim at new or existing zookeeper nodes
-** modify hazelcast cluster_hosts
+*    modify zookeeper connection to aim at new or existing zookeeper nodes
+*    modify hazelcast cluster_hosts
 * add to deploy/release-hub.bash 
 * create s3 bucket at <end>-<location>1.flightstats.com
 * in triforce/templates
-** newrelic.yml.jinja create new application environment
-** <env>.yaml file name in template_context needs to match application environment in newrelic.yml.jinja
+*    newrelic.yml.jinja create new application environment
+*    <env>.yaml file name in template_context needs to match application environment in newrelic.yml.jinja
 
 
 TODO:
