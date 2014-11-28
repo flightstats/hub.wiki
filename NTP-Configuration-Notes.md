@@ -2,13 +2,17 @@ NTP and Hub v2
 ==============
 In Hub v2, we use time for the KV key. It is imperative that the time between the hub nodes be well aligned so that sequential inserts are written and represented in write time order.
 
-**Modify dhcp config to allow changes to NTP**
+We can monitor the difference between all [nodes in a cluster](https://www.hostedgraphite.com/805cc7bf/grafana/#/dashboard/db/hubv2)
+
+We also verify this using continuous testing - todo add link
+
+## Modify dhcp config to allow changes to NTP
 
 Edit /etc/dhcp/dhclient.conf
 
 Remove the "ntp-servers" and "dhcp6.sntp-servers" items from the list in the "request" line. 
 
-**Example:**
+Example:
 ```
 request subnet-mask, broadcast-address, time-offset, routers,
         domain-name, domain-name-servers, domain-search, host-name,
@@ -18,7 +22,7 @@ request subnet-mask, broadcast-address, time-offset, routers,
         dhcp6.name-servers;
 ```
 
-**Delete Files and Restart dhclient**
+### Delete Files and Restart dhclient
 Delete existing:
 ```
   sudo rm /var/lib/ntp/ntp.conf.dhcp
@@ -59,3 +63,14 @@ bcorliss@hub-v2-03.cloud-east.dev:~$ ntpq -p
 +hub-v2-03.cloud 10.11.11.5       5 u   77  128  376    0.270    0.103   0.106
 -hub-v2-02.cloud 10.11.11.5       5 u   67  128  276    0.279   -0.435   0.781
 ```
+
+## Hard Reset
+If an instance is very far off from the other servers:
+```
+sudo service hub stop
+sudo service ntp stop
+sudo ntpdate -s 10.11.11.5
+sudo rm /var/lib/ntp/ntp.drift
+sudo service ntp start
+```
+Monitor the results before starting the hub.
