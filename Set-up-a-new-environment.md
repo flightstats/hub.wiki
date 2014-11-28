@@ -2,7 +2,7 @@
 
 ## Request new instances from IT
 ### Hub Instances
-* typically 3 instances
+* typically 3 instances named hub-v2-<id>.cloud-<location>.<env>
 * HVM or PV (tbd)
 * m3.medium or c3.large (tbd)
 * 100GB attached EBS SSD volume mounted at /ebs
@@ -18,21 +18,20 @@
 * IAM roles for Triforce builds
 
 ## Hub configuration
-in hubv2/triforce/template_context, create a new <env>.yaml file 
-* modify zookeeper connection to aim at new or existing zookeeper nodes
-* modify cluster_hosts
-* bin/start.sh modify environment
-* change s3 environment to aim at (env)-east1.flightstats.com
-* above bucket needs to be creeated
+* in hubv2/triforce/template_context, create a new <env>.yaml file 
+** modify zookeeper connection to aim at new or existing zookeeper nodes
+** modify hazelcast cluster_hosts
+* add to deploy/release-hub.bash 
+* create s3 bucket at <end>-<location>1.flightstats.com
+* in triforce/templates
+** newrelic.yml.jinja create new application environment
+** <env>.yaml file name in template_context needs to match application environment in newrelic.yml.jinja
 
-in triforce/templates
-* newrelic.yml.jinja create new application environment
-* environment name in template_context needs to match env name in newrelic
 
 TODO:
 Add the environment to Jenkins parameter for deploy
 Try deploy via Jenkins
-Create S3 bucket
+
 
 Install zoo keeper
 ------------------
@@ -54,8 +53,3 @@ start zookeeper
 	~/zookeeper/bin/zkServer.sh start
 
 verify logs for leader
-
-
-Test Loadbalancer for hub-int.svc.staging
-
-Point the existing Staging Jenkins jobs to point at hub-int
