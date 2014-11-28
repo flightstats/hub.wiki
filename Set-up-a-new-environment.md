@@ -1,11 +1,25 @@
-Hub/zookeeper manual install Process
+# Hub-V2 & Zookeeper Manual Install Process
 
-Install new hub env
------------------
-Blocker - hub users
+## Request new instances from IT
+### Hub Instances
+* typically 3 instances
+* HVM or PV (tbd)
+* m3.medium or c3.large (tbd)
+* 100GB attached EBS SSD volume mounted at /ebs
+* hub user
+* IAM roles for items in S3, DynamoDB and Triforce builds
 
-in triforce/template_context, create a yaml for the new env
-* modify zookeeper connection to aim at new zookeeper nodes
+### ZooKeeper Cluster
+* existing cluster may be re-used across dev or staging
+* minimum 3 instances, must be odd number
+* HVM or PV (tbd)
+* m3.medium (m1.small in dev)
+* 15GB attached EBS SSD volume mounted at /ebs
+* IAM roles for Triforce builds
+
+## Hub configuration
+in hubv2/triforce/template_context, create a new <env>.yaml file 
+* modify zookeeper connection to aim at new or existing zookeeper nodes
 * modify cluster_hosts
 * bin/start.sh modify environment
 * change s3 environment to aim at (env)-east1.flightstats.com
