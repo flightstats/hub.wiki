@@ -45,10 +45,9 @@ Edit ntp.conf to make the nodes peers.
 
 config for hub-v2-01.cloud-east.dev
 ```
-server 10.1.11.5 iburst 
-server 10.11.11.5 iburst prefer
-peer hub-v2-02.cloud-east.dev iburst
-peer hub-v2-03.cloud-east.dev iburst
+server 10.11.11.5 iburst prefer maxpoll 6
+peer hub-v2-03.cloud-east.dev iburst maxpoll 6
+peer hub-v2-02.cloud-east.dev iburst maxpoll 6
 ```
 
 ```
