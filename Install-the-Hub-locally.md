@@ -14,4 +14,5 @@ Using IntelliJ:
 * install node - http://nodejs.org/download/
 * cd src/test/integration/
 * run setup.sh
+* create integration_config_local.js with ```hubDomain='localhost:9080'```
 * jasmine-node --captureExceptions --forceexit .
