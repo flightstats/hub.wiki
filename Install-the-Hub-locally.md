@@ -1,5 +1,6 @@
 The Hub uses gradle, and does not yet work with Gradle 2.0.  We've been using gradle 1.8
 For OSX users:
+* install [java 8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
 * install [homebrew](http://brew.sh/)
 * install gradle 1.8 ```brew install homebrew/versions/gradle18```
 * download the code ```git clone https://github.com/flightstats/hubv2.git```
