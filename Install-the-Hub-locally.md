@@ -1,12 +1,11 @@
-The Hub uses gradle, and does not yet work with Gradle 2.0.  We've been using gradle 1.8
-For OSX users:
+### For OSX users:
 * install [java 8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
 * install [homebrew](http://brew.sh/)
 * install gradle 1.8 ```brew install homebrew/versions/gradle18```
 * download the code ```git clone https://github.com/flightstats/hubv2.git```
 * build ```gradle build```
 
-Using IntelliJ:
+### Using IntelliJ:
 * Download and install [IntelliJ](https://www.jetbrains.com/idea/download/)
 * Start IntelliJ
 * Checkout hubv2 from github
@@ -23,3 +22,11 @@ hubDomain='localhost:9080';
 integrationTestPath =  '';
 ```
 * jasmine-node --captureExceptions --forceexit .
+
+### Using DynamoDB Local
+
+* [Download](http://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Tools.DynamoDBLocal.html )
+* Install it somewhere
+* run ```java -Djava.library.path=./DynamoDBLocal_lib -jar DynamoDBLocal.jar -inMemory```
+* create src/main/resources/default_local.properties with ```dynamo.endpoint=localhost:8000```
+
