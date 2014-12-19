@@ -10,6 +10,7 @@ Using IntelliJ:
 * Start IntelliJ
 * Checkout hubv2 from github
 * Import gradle project using gradle 1.8 using ```/usr/local/Cellar/gradle18/1.8/libexec```
+* Install the lombok plugin
 * Run HubMain with the program argument 'useDefault'
 * install node - http://nodejs.org/download/
 * cd src/test/integration/
