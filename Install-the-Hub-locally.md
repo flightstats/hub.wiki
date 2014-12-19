@@ -13,7 +13,7 @@ Using IntelliJ:
 * Run HubMain with the program argument 'useDefault'
 * install node - http://nodejs.org/download/
 * cd src/test/integration/
-* run setup.sh
+* run install.sh
 * create integration_config_local.js with 
 ```
 hubDomain='localhost:9080';
