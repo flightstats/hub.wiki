@@ -1,10 +1,11 @@
 NTP and Hub v2
 ==============
-In Hub v2, we use time for the KV key. It is imperative that the time between the hub nodes be well aligned so that sequential inserts are written and represented in write time order.
+In Hub v2, we use time as part of key. It is imperative that the time between the hub nodes be well aligned so that sequential inserts are written and represented in write time order.
+These settings have kept hub nodes within less than 1ms of each other (not necessarily the ntp server).
 
-We can monitor the difference between all [nodes in a cluster](https://www.hostedgraphite.com/805cc7bf/grafana/#/dashboard/db/hubv2)
+We can monitor the difference between all [nodes in a cluster](https://www.hostedgraphite.com/805cc7bf/b9f046ac-8ec4-4141-9e6d-5edc2b73e4d5/grafana/#/dashboard/db/hubv2?panelId=4&fullscreen)
 
-We also verify this using continuous testing - todo add link
+We also verify this using our continuous testing via [locust](https://github.com/flightstats/hubv2/wiki/Load,-Testing-&-Verification)
 
 ## Modify dhcp config to allow changes to NTP
 
