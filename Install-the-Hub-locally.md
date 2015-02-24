@@ -2,7 +2,7 @@
 * install [java 8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
 * install [homebrew](http://brew.sh/)
 * install gradle 1.8 ```brew install homebrew/versions/gradle18```
-* download the code ```git clone https://github.com/flightstats/hubv2.git```
+* download the code ```git clone https://github.com/flightstats/hub.git```
 * build ```gradle build```
 
 ### Using IntelliJ:
