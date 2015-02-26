@@ -19,10 +19,13 @@ A cluster could be larger than 3 instances.  The hub would need to be modified f
 Spoke should have dedicated disk to provide reliable performance.  The disk needs to be sized for the cache time, which defaults to 60 minutes.  Spoke compresses payloads by default.
 
 ## Hub configuration
-See [hub_cluster.properties](https://github.com/flightstats/hub/blob/master/src/main/resources/hub_example.properties) example file
 
-hazelcast files...
+[Example config files](https://github.com/flightstats/hub/blob/master/cluster/) for hub, hazelcast and logback
 
 ## S3 Bucket
 
 The hub requires the S3 bucket to be created ahead of time.
+
+## AWS credentials
+
+...
