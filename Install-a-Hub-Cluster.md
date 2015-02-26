@@ -28,4 +28,8 @@ The hub requires the S3 bucket to be created ahead of time.
 
 ## AWS credentials
 
-...
+todo
+
+## New Relic
+
+todo
