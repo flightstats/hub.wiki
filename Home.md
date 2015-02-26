@@ -1,11 +1,15 @@
-### All of the API docs are on the [home](https://github.com/flightstats/hub)
+### API docs 
+
+[home](https://github.com/flightstats/hub)
 
 ### Use Cases:
 
 * [Parallel write use case](Parallel-write-use-case)
 * [Sequential Write Use Case](Sequential-Write-Use-Case)
 
-### [Technical Details](Hub-Technical-Details)
+### How the hub works
+
+[Technical Details](Hub-Technical-Details)
 
 ### Setting up environments
 
