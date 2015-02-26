@@ -4,6 +4,7 @@
 * [reads](#reads)
 * [querying](#querying)
 * [callbacks](#callbacks)
+* [monitoring](#monitoring)
 
 ## overview
 
@@ -44,7 +45,14 @@ Ordering
 
 Spoke simplicity
 
-Monitoring
+## Monitoring
+
+http://hub/health will show is a specific hub host is up, and what version it is running.
+
+The hub uses [New Relic](http://newrelic.com/) for API level monitoring.  Since all hub and spoke interactions are http, the transactions automatically show up in New Relic.
+
+The hub also publishes detailed metrics data to [Hosted Graphite](http://hostedgraphite.com/)
+HG is more useful for detailed metrics per channel and the health of the system.
 
 Rolling Restarts & LB
 
