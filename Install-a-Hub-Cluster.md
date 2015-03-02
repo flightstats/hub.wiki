@@ -6,6 +6,10 @@ The hub requires an installation of [ZooKeeper](https://github.com/flightstats/h
 
 The hub is designed to sit behind a load balancer.  We use [HAProxy](http://www.haproxy.org/)
 
+## Cluster Timing
+
+For correct operation, servers need time to be precise within the cluster (not necessarily accurate) https://github.com/flightstats/hub/wiki/Hub-NTP-Settings
+
 ## Hub Cluster
 
 The minimum requirement for a cluster is two servers, which provides a single redundancy.
