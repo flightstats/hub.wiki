@@ -29,11 +29,46 @@ Spoke should have dedicated disk to provide reliable performance.  The disk need
 ## S3 Bucket
 
 The hub requires the S3 bucket to be created ahead of time.
+The S3 bucket name is `app.name`-`s3.environment` from hub.properties
 
 ## AWS credentials
 
-todo
+If your cluster is running in EC2, the hub will automatically use the IAM roles to access S3 and Dynamo.
+Otherwise, specify the location of your credentials with the property `aws.credentials`
+`dynamo-prefix` is `app.name`-`app.environment`
+The following are the permissions you need to set:
 
-## New Relic
-
-todo
+```
+"Statement": [
+    {
+      "Sid": "Stmt1391722720000",
+      "Effect": "Allow",
+      "Action": [
+        "s3:*"
+      ],
+      "Resource": [
+        "arn:aws:s3:::<s3-bucket>/*"
+      ]
+    },
+    {
+      "Sid": "Stmt1391722763000",
+      "Effect": "Allow",
+      "Action": [
+        "s3:*"
+      ],
+      "Resource": [
+        "arn:aws:s3:::<s3-bucket>"
+      ]
+    },
+    {
+      "Sid": "Stmt1391722978000",
+      "Effect": "Allow",
+      "Action": [
+        "dynamodb:*"
+      ],
+      "Resource": [
+        "arn:aws:dynamodb:us-east-1:287482246495:table/<dynamo-prefix>-*"
+      ]
+    }
+  ]
+```
