@@ -14,5 +14,5 @@
 ### Setting up environments
 
 * [Installing on your local machine](Install-the-Hub-locally)
-* [Installing in a cluster](Set-up-a-new-environment)
+* [Installing in a cluster](Install-a-Hub-Cluster)
 
