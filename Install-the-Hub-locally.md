@@ -12,7 +12,10 @@
 * Import gradle project using gradle 1.8 using ```/usr/local/Cellar/gradle18/1.8/libexec```
 * Install the lombok plugin
 * Enable annotation processing
-* Run SingleHubMain with VM Options : -Xmx2g -Xms2g -Dalert.run=false -Dapp.url=http://localhost:8080/
+* Run SingleHubMain with VM Options :
+```
+-Xmx2g -Xms2g -Dalert.run=false -Dapp.url=http://localhost:8080/
+```
 * install node - http://nodejs.org/download/
 * cd src/test/integration/
 * run install.sh
