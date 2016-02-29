@@ -35,11 +35,12 @@ Spoke should have dedicated disk to provide reliable performance.  The disk need
 The hub requires it's S3 bucket to be created ahead of time.
 The S3 bucket name is {app.name}-{app.environment}-{s3.environment} from hub.properties
 
-## AWS credentials
+### AWS credentials
 
 If your cluster is running in EC2, the hub will automatically use the IAM roles to access S3 and Dynamo.
 Otherwise, specify the location of your credentials with the property `aws.credentials`
 `dynamo-prefix` is `app.name`-`app.environment`
+
 The following are the permissions you need to set:
 
 ```
