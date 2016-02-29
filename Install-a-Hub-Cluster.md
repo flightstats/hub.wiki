@@ -1,6 +1,6 @@
 # Overview
 
-[[https://github.com/flightstats/hub/blob/docs/cluster/Hub-Cluster.png|alt=Hub Cluster]]
+[[Hub-Cluster.png|alt=Hub Cluster]]
 
 A standard hub installation requires:
 
