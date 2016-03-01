@@ -72,7 +72,7 @@ The following are the permissions you need to set:
         "dynamodb:*"
       ],
       "Resource": [
-        "arn:aws:dynamodb:us-east-1:287482246495:table/<dynamo-prefix>-*"
+        "arn:aws:dynamodb:us-west-2:<account-id>:table/<dynamo-prefix>-*"
       ]
     }
   ]
