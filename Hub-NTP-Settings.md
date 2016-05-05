@@ -15,6 +15,8 @@ To reset a node once it's time is stable
 curl -i -X PUT http://hub-node:8080/internal/time/local
 ```
 
+## Suggested Settings
+
 These settings can keep hub nodes within a 1ms of each other (not necessarily the ntp server).
 This setup requires that you have an ntp server on the same network for low latency, named `close-ntp-server` below.
 
