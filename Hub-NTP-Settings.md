@@ -1,6 +1,6 @@
 NTP and the Hub
 ==============
-In Hub, we use time as part of key for each item.  To meet the [Sequential Write Use Case](Sequential-Write-Use-Case), it is imperative that the time between the hub nodes be closely aligned so that sequential inserts are written and represented in sequential write time order.
+In the Hub, we use time as part of key for each item.  To meet the [Sequential Write Use Case](Sequential-Write-Use-Case), it is imperative that the time between the hub nodes be closely aligned so that sequential inserts are written and represented in sequential write time order.
 
 ## Changing Settings
 When changing ntp settings on a node, it is expected that ntp will take some period of time to achieve a stable state.  To prevent the unstable period from having an impact on hub operations, a node can be told to use other servers in the cluster for time sensitive operations.
