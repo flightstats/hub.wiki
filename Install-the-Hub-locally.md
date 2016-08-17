@@ -1,7 +1,7 @@
 ### For OSX users:
 * install [java 8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
 * install [homebrew](http://brew.sh/)
-* install gradle 1.8 ```brew install homebrew/versions/gradle18```
+* install gradle 2.8 ```brew install homebrew/versions/gradle28```
 * download the code ```git clone https://github.com/flightstats/hub.git```
 * build ```gradle build```
 
@@ -14,7 +14,7 @@
 * Enable annotation processing
 * Run SingleHubMain with VM Options :
 ```
--Xmx2g -Xms2g -Dalert.run=false -Dapp.url=http://localhost:8080/
+-Xmx2g -Xms2g -Dapp.url=http://localhost:8080/
 ```
 * install node - http://nodejs.org/download/
 * cd src/test/integration/
@@ -33,3 +33,13 @@ integrationTestPath =  '';
 * run ```java -Djava.library.path=./DynamoDBLocal_lib -jar DynamoDBLocal.jar -inMemory```
 * create src/main/resources/default_local.properties with ```dynamo.endpoint=localhost:8000```
 
+### Gradle
+
+To run gradle tests locally, run this command from the hub root directory
+```
+gradle --debug clean test
+```
+
+You will need to have [AWS credentials](http://docs.aws.amazon.com/general/latest/gr/managing-aws-access-keys.html) installed:
+
+* create src/main/resources/default_local.properties with ```aws.credentials=/path/to/hub_test_credentials.properties```
