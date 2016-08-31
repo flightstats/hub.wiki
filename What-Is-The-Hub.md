@@ -1,6 +1,4 @@
 # What is the Hub?
-
-[6-blind-men-hans.jpg|alt=Blind Men and the Elephant]
 ![Blind Men and the Elephant](6-blind-men-hans.jpg)
 
 The hub is a distributed linked list.   

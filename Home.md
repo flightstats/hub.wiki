@@ -1,6 +1,6 @@
-* [API docs](https://github.com/flightstats/hub)
-* [What is the Hub](What-is-the-Hub)
+* [What is the Hub?](What-is-the-Hub)
 * [Goals](Goals)
+* [API docs](https://github.com/flightstats/hub)
 * [Parallel write use case](Parallel-write-use-case)
 * [Sequential Write Use Case](Sequential-Write-Use-Case)
 * [Historical Use Case]
