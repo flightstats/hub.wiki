@@ -34,11 +34,11 @@ Tags are used to group multiple related channels together.
 
 ## Simple Queries
 
-The Hub can answer the following questions about a channel
-    * What is the oldest item?
-    * What is the most recent item?
-    * What items where written during a time period (day, hour, minute, second)?
-    * What are the next or previous items relative to a specific time or item?
+The Hub can answer the following questions about a channel:
+* What is the oldest item?
+* What is the most recent item?
+* What items where written during a time period (day, hour, minute, second)?
+* What are the next or previous items relative to a specific time or item?   
 All of these questions can be answered by using the union of all available data sources, which simplifies adding 
 additional data sources.
 
