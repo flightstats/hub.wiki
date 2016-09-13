@@ -5,7 +5,7 @@
 * Data Agnostic
 * Modular Design
 * Fault Tolerance
-* Decentralized
+* Loose Coupling
 * Distributed Parallel Clients
 
 ## Easy Access To Data
@@ -45,5 +45,5 @@ The modular design has allowed us to more easily add additional features.
 * [Historical-Channel](Historical-Channel)
 
 ## Fault Tolerance
-## Decentralized
+## Loose Coupling
 ## Distributed Parallel Clients
