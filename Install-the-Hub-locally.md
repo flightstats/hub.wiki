@@ -1,3 +1,22 @@
+## Docker
+
+Docker is the easiest way to run the hub on a single machine, and can also be used for development.
+
+```
+docker run -p 80:80 flightstats/hub:latest
+```
+
+### Docker Development
+
+```
+bash docker/attackHubCodeWithGradle.sh
+docker build docker
+   Successfully built b69667db279b
+docker run -p 80:80 b69667db279b
+```
+
+## More detailed instructions for active development
+
 ### For OSX users:
 * install [java 8](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
 * install [homebrew](http://brew.sh/)
