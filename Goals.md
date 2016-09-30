@@ -40,10 +40,12 @@ Users can store any type of data in the hub, from plain text to binary files.
 The simple queries mean all questions can be answered by using the union of all available data sources.
 todo talk about Spoke and both S3 versions, as well as the local version.
 
-The modular design has allowed us to more easily add additional features.   
+The modular design has allowed us to more easily add additional features. 
+ 
 * [Global-Hub](Global-Hub)
 * [Historical-Channel](Historical-Channel)
 
+## Loose Coupling
 ## Fault Tolerance
 ## Loose Coupling
 ## Distributed Parallel Clients

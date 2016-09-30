@@ -8,14 +8,14 @@
 
 ## overview
 
-The Hub is designed as a fault tolerant, highly available service for data storage and distribution.
+The Hub is designed as a fault tolerant, highly available service for data distribution and storage.
 
 It uses a in-process short term cache, called Spoke, to provide read after write consistency and low latency performance.
 
-For the sake of simplicity, all Spoke operations assume "all data is everywhere".  This allows us to ignore the complexity of hash rings for shaarding data.
+For the sake of simplicity, all Spoke operations assume "all data is everywhere".  This allows us to ignore the complexity of hash rings for sharding data.
 While we recommend a minimum cluster of 3 servers for fault tolerance, the hub can run with just a single server.
 
-Long term storage is provided by [S3](http://aws.amazon.com/s3/).  It is not difficult to program another datastore for long term storage.
+Long term storage is provided by [S3](http://aws.amazon.com/s3/).  The modular design allows the addition of new datastores.
 
 ## time
 
@@ -36,7 +36,7 @@ The hub attempts each Spoke nodes in random order until the item is found.  If n
 ## querying
 
 Query requests are latest, earliest, next, previous and time ranges.
-If a query is determined to be entirely within Spoke, all Spoke nodes are queried concurrently.
+If a query is determined to be entirely within Spoke's TTL, all Spoke nodes are queried concurrently.
 Otherwise, S3 is also queried concurrently.
 The union of all items found are then filtered based on the request criteria.
 
