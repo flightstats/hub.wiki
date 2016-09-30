@@ -5,6 +5,7 @@
 * Proposed Changes
     * Storage -> Strategy
     * Backend
+* Questions
 
 ## Current Storage Behavior
 
