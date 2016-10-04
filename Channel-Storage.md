@@ -1,19 +1,11 @@
 # Channel Storage and Large Items
 
-* Current Behavior
 * Large Items
+* Current Behavior
 * Proposed Changes
     * Storage -> Strategy
     * Backend
 * Questions
-
-## Current Storage Behavior
-
-Currently, the Hub has two different types of deployment configurations.
-In our standard deployment of 3 hub servers in a cluster, the [Hub uses a combination of Spoke and AWS S3 for storing items in channels](Hub-Technical-Details).
-
-It is also possible to run the Hub as a single instance which only uses files system storage, which is very similar to Spoke.
-We use this [Docker image](https://hub.docker.com/r/flightstats/hub/) for repeatable tests for Hub clients.
 
 ## Large Items
 
@@ -24,6 +16,14 @@ Since storing data ordered by time is what the Hub does, it seems like a logical
 However, storing arbitrarily large files in Spoke could be problematic, quickly filling up the storage space with items which are intended more
 for long term storage, and are less concerned with real time distribution.
 
+## Current Storage Behavior
+
+Currently, the Hub has two different types of deployment configurations.
+In our standard deployment of 3 hub servers in a cluster, the [Hub uses a combination of Spoke and AWS S3 for storing items in channels](Hub-Technical-Details).
+
+It is also possible to run the Hub as a single instance which only uses files system storage, which is very similar to Spoke.
+We use this [Docker image](https://hub.docker.com/r/flightstats/hub/) for repeatable tests for Hub clients.
+
 ## Proposed Changes
 
 We want to make the Where and How of data storage configurable per channel.
@@ -31,8 +31,9 @@ Each Hub installation can configure the default values, and may disallow some op
 
 ### Storage -> Strategy
 
-The existing `storage` channel option will be renamed to `strategy` (`storage` will still be supported).
-Currently, this option only effects behavior with S3.  Spoke ignores this option.
+The existing `storage` channel option will be renamed to `strategy` (`storage` will still be supported).   
+Currently, this option only effects behavior with S3.     
+Spoke ignores this option.
 
 The available options are:
 * SINGLE (default)
@@ -41,9 +42,9 @@ The available options are:
     * cost effective for channels with volumes of less than 2 items per minute 
     * once outside of Spoke, can be faster for individual items reads
 * BATCH
-    * indices and items are batched into S3 every minute
-    * cost effective for channels with volumes of less than 2 items per minute
-    * once outside of Spoke, extremely efficient when combined with bulk reads
+    * indexed items are batched into S3 every minute
+    * cost effective for channels with volumes of more than 2 items per minute
+    * once outside of Spoke, extremely efficient performance when combined with bulk reads
     * only works with backend `LOCAL-REMOTE`
 * SINGLE-AND-BATCH
     * Uses both single and batch
