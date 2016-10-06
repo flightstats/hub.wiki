@@ -1,5 +1,3 @@
-# Historical Channel
-
 ## Goals
 * Re-use the temporal APIs of the Hub for data that is not created now.
 * Preserve the immutability contract of data and ordering in stable data.
