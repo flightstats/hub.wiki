@@ -9,6 +9,7 @@
 * Normal Hub channel rules and expectations apply to the stable portion of the data (e.g. normal inserts, webhooks, replication, etc.)
 * Items can be inserted or deleted in any order, allowing for multithreading, before the predefined point.
 * Once the changes are final you can move the mutability line earlier in time making all points after it "stable".
+* These channels have no TTL as they're intended for long term storage.
 * Existing channels can be converted to this type by someone with admin access.
 * This would replace the current notion of "Historical Channels"
 
