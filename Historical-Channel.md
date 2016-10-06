@@ -24,12 +24,12 @@ time -------------------|>
 While the real-time inserts are happening a multithreaded writer is inserting and deleting items at various points in time prior to the mutability line.
 
 ```
-             . .. . ....|  stable  |
+               unstable |  stable  |
 time -------------------|---------->
                                   now
 ```
 
-Once you're happy with the historical data, the mutability line can be moved backwards, making the data "stable".
+Once you're happy with the historical data, the mutability line can be moved backwards, making the previously unstable data "stable".
 
 ```
              |       stable        |
