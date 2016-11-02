@@ -10,7 +10,7 @@ To simplify deployment, this version of the hub does not use AWS services, and i
 
 ### Docker Development
 
-You can also use Docker to do development with the hub on you locak machine.
+You can also use Docker to do development with the hub on you local machine.
 
 ```
 bash docker/attackHubCodeWithGradle.sh
