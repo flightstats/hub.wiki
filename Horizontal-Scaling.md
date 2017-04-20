@@ -77,7 +77,7 @@ We will use FQDN to identify nodes in the mapping.
 
 When a new node attempts to join an existing cluster:
 1. The new node starts the hub process
-2. The hub startup, after self testing, asks to join the cluster
+2. The hub startup, after self testing, automatically asks to join the cluster
 3. The cluster enters the transition phase, making additional writes
 4. After a period greater than the Spoke cache lifetime, the cluster switches to the new mapping.
 
