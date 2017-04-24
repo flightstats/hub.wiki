@@ -4,92 +4,56 @@ Currently, a hub cluster is 3 nodes.  Three nodes is the minimum required to hav
 While vertical scaling of hub clusters has been viable for the last 3 years, AWS instance sizes increase by a factor of two, which means the cost also doubles for each step increase.
 It would be valuable to scale horizontally, to allow more incremental additions to capacity, and to tune the cluster's parameters according to it's usage.
 
-Adding a fourth node would add more overhead to writes and queries, and the size of the cluster's Spoke cache would not be increased.
+Adding a fourth node in the existing scheme would add more overhead to writes and queries, and the size of the cluster's Spoke cache would not be increased.
+
+## Goals
+
+* Allow Spoke cache size to increase linearly with increasing cluster size
+* Minimize administrative overhead of a cluster's group membership
+* Minimize performance impact of node addition and subtraction
+* Minimize performance impact of rolling restarts
+* Maintain replication factor of 3 in most scenarios
 
 ## Proposal
 
-Use consistent hashing to map channel names to values from 0 to 99.
-Use the channel's hash to determine the 3 nodes responsible for all of the data in that channel.
-Leverage Spoke's short cache lifetime (typically 6 hours) to simplify the transition from N to N+1 nodes.
-During the transition phase, continue to read, write and query all data from the N nodes.
-In addition, all writes will be written to the N+1 nodes.
-At the end of the transition time, begin using the N+1 mapping for all reads, writes and queries.
-Limit transitions to a single node at a time.
+Use [consistent hashing](http://www.tom-e-white.com/2007/11/consistent-hashing.html) to map both channel names and hub nodes to a ring.
+Always use the most recent group membership to determine write nodes.
+Use historical ring maps to determine available servers for reads and queries
+As there is no administrative aspect to cluster management, automatic cluster configuration will apply during rolling
+restarts, deploys, node addtions and node removals.
 
-## 3 Nodes to 4 Nodes Example
+## Examples
 
-In a 3 node cluster, all the nodes have all the data.
+### Rolling Restart for 3 node cluster
 
-| Node 1 | Node 2 | Node 3 |
-| --- | --- | --- |
-| 0 - 99 | 0 - 99 | 0 - 99 |
+With a 3 node cluster, all writes, reads and queries go to all running nodes.
+A rolling restart means that, while each server is not in the cluster, requests will only go to two servers.
+This behavior is unchanged under the new proposal.
 
-In a 4 node cluster, all the nodes have 3/4ths of the data.
+### Rolling Restart for 4+ node cluster
 
-| Node 1 | Node 2 | Node 3 | Node 4 |
-| --- | --- | --- | --- |
-| 0 - 24 | 0 - 24 | 0 - 24 | |
-| | 25 - 49 | 25 - 49 | 25 - 49 |
-| 50 - 74 | | 50 - 74 | 50 - 74 |
-| 75 - 99 | 75 - 99 | | 75 - 99 |
+As each node is restarted, it will be removed and re-added to the cluster.
+If we use all the rings created during a rolling restart, we will generate 33% more reads and queries.
+In the 3 server example, we already tolerate brief reductions in the replication factor from 3 to 2.
+We can achieve this same tolerance by ignoring brief outages (less than 10 minutes) by a single server that follow the restart pattern:
 
-During the transition from 3 nodes to 4 nodes, all reads and queries will go to the original 3 nodes.
-All writes will go to the 3 nodes, and some writes will also go to node 4.
-At the end of the transition time (spoke cache lifetime), all requests will be served according to the four node mapping.
+cluster0 [1, 2, 3, 4]   
+cluster1 [2, 3, 4]   
+cluster2 [1, 2, 3, 4]   
 
-In this example, for a channel hashing to 45, writes will go to all four nodes.
+### Adding/Removing a node from a cluster
 
-Adding a fourth node will increase Spoke writes by 25%, only during the transition time.
-
-## 4 Nodes to 5 Nodes Example
-
-In a 5 node cluster, all the nodes have 3/5ths of the data.
-
-| Node 1 | Node 2 | Node 3 | Node 4 | Node 5 |
-| --- | --- | --- | --- | --- |
-| 0 - 19 | 0 - 19 | 0 - 19 | | |
-| | 20 - 39 | 20 - 39 | 20 - 39 |  |
-| | | 40 - 59 | 40 - 59 |  40 - 59 |
-| 60 - 79 | | | 60 - 79 | 60 - 79 |
-| 80 - 99 | 80 - 99 | | | 80 - 99 |
-
-During the transition from 4 nodes to 5 nodes, all reads and queries will be handled by the 4 node mapping.
-In addition, all writes will use both mappings.
-
-In this example, for a channel hashing to 45, writes will go to nodes 2, 3, 4 and 5.
-For a channel hashing to 78, writes will go to nodes 1, 2, 4 and 5.
-
-Adding a fifth node will increase Spoke writes by 21.7%, only during the transition time.
-Adding a 6th, 7th and 8th node will increase Spoke writes by 20%, 19% and 18.5%.
-
-## Hashing
-
-We need to choose an algorithm that:
-* is quick
-* is consistent over time
-* has random dispersal over the range
-* produces large changes in output for small changes in input
+Anytime the cluster's group membership changes, the change will result in a new mapping.
+From then on, writes will only use the new mapping.
+Reads and queries will use the time appropriate mapping(s) until the old mapping expires (is older than the Spoke TTL)
 
 ## Clustering Mechanism
 
 The state of the cluster (which nodes are responsible for which ranges) will be stored in ZooKeeper.
 We will use FQDN to identify nodes in the mapping.
 
-When a new node attempts to join an existing cluster:
-1. The new node starts the hub process
-2. The hub startup, after self testing, automatically asks to join the cluster
-3. The cluster enters the transition phase, making additional writes
-4. After a period greater than the Spoke cache lifetime, the cluster switches to the new mapping.
+As soon as a new node has joined the cluster, it can be added to the load balancer, as hub requests can be handled by any node.
 
-At any time during the transition phase, the new node can be added to the load balancer, as hub requests can be handled by any node.
-
-Removing a node will follow the same process, except it will not be automated.
-It will require a manual administrative command to start.
-
-## Summary
-
-Using this strategy, we will be able to change the cluster size by a node at a time.
-The changes are low risk, as we are adding at most 25% more writes.
 
 
 
