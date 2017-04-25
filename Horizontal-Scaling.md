@@ -2,7 +2,7 @@
 Currently, a hub cluster is 3 nodes.  Three nodes is the minimum required to have redundancy during a rolling restart.
 
 While vertical scaling of hub clusters has been viable for the last 3 years, AWS instance sizes increase by a factor of two, which means the cost also doubles for each step increase.
-It would be valuable to scale horizontally, to allow more incremental additions to capacity, and to tune the cluster's parameters according to it's usage.
+It would be valuable to scale horizontally, to allow more incremental additions to capacity, and to tune the cluster's parameters according to its usage.
 
 Adding a fourth node in the existing scheme would add more overhead to writes and queries, and the size of the cluster's Spoke cache would not be increased.
 
