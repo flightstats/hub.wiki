@@ -16,43 +16,44 @@ Adding a fourth node in the existing scheme would add more overhead to writes an
 
 ## Proposal
 
-Use [consistent hashing](http://www.tom-e-white.com/2007/11/consistent-hashing.html) to map both channel names and hub nodes to a ring.
-Always use the most recent group membership to determine write nodes.
-Use historical ring maps to determine available servers for reads and queries
-As there is no administrative aspect to cluster management, automatic cluster configuration will apply during rolling
-restarts, deploys, node addtions and node removals.
+* Use [consistent hashing](http://www.tom-e-white.com/2007/11/consistent-hashing.html) to map both channel names and hub nodes to a ring.
+* Always use the most recent group membership to determine write nodes.
+* Use historical ring maps to determine available servers for reads and queries
+* Automatic cluster configuration will apply during rolling restarts, deploys, node addtions and node removals.
 
 ## Examples
 
 ### Rolling Restart for 3 node cluster
 
-With a 3 node cluster, all writes, reads and queries go to all running nodes.
-A rolling restart means that, while each server is not in the cluster, requests will only go to two servers.
+With a 3 node cluster, all writes, reads and queries go to all running nodes.   
+A rolling restart means that, while each server is not in the cluster, requests will only go to two servers.   
 This behavior is unchanged under the new proposal.
 
 ### Rolling Restart for 4+ node cluster
 
-As each node is restarted, it will be removed and re-added to the cluster.
-If we use all the rings created during a rolling restart, we will generate 33% more reads and queries.
-In the 3 server example, we already tolerate brief reductions in the replication factor from 3 to 2.
-We can achieve this same tolerance by ignoring brief outages (less than 10 minutes) by a single server that follow the restart pattern:
+As each node is restarted, it will be removed and re-added to the cluster.   
+If we use all the rings created during a rolling restart, we will generate 33% more reads and queries.   
+In the 3 server example, we already tolerate brief reductions in the replication factor from 3 to 2.   
+We can achieve this same tolerance by ignoring brief outages (less than ~10 minutes) by a single server that follow the restart pattern:
 
-cluster0 [1, 2, 3, 4]   
-cluster1 [2, 3, 4]   
-cluster2 [1, 2, 3, 4]   
+TimeA [1, 2, 3, 4]   
+TimeB [2, 3, 4]   
+TimeC [1, 2, 3, 4]   
 
 ### Adding/Removing a node from a cluster
 
-Anytime the cluster's group membership changes, the change will result in a new mapping.
-From then on, writes will only use the new mapping.
+Anytime the cluster's group membership changes, the change will result in a new mapping.   
+From then on, writes will only use the new mapping.   
 Reads and queries will use the time appropriate mapping(s) until the old mapping expires (is older than the Spoke TTL)
 
 ## Clustering Mechanism
 
-The state of the cluster (which nodes are responsible for which ranges) will be stored in ZooKeeper.
-We will use FQDN to identify nodes in the mapping.
+The state of the cluster (which nodes are responsible for which ranges) will be stored in ZooKeeper.   
+We will use each host's fully qualified domain name to identify nodes in the mapping, and the hub will internally 
+convert that to an ip address to avoid DNS overhead for every spoke call.
 
-As soon as a new node has joined the cluster, it can be added to the load balancer, as hub requests can be handled by any node.
+A new node will not return /health = 200 until it has successfully joined the cluster.
+
 
 
 
