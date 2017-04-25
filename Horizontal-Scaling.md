@@ -52,7 +52,7 @@ The state of the cluster (which nodes are responsible for which ranges) will be 
 We will use each host's fully qualified domain name to identify nodes in the mapping, and the hub will internally 
 convert that to an ip address to avoid DNS overhead for every spoke call.
 
-A new node will not return /health = 200 until it has successfully joined the cluster.
+A new node will not return a /health success until it has joined the cluster and is ready to server Hub and Spoke requests.
 
 
 
