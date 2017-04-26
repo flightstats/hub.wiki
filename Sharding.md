@@ -109,7 +109,7 @@ For a 33% impact (Consistent Hashing), this is 2.8%.  So not much in either case
 
 Adding and Removing a 4th node has the same impact for Equals Ranges and Consistent Hashing.
 
-|Consistent Hashing|Cluster A|Cluster B|Cluster C|
+|Add/Remove|Cluster A|Cluster B|Cluster C|
 |---|---|---|---| 
 |Write|17%|14%|11%|
 |Reads|39%|15%|6%|
