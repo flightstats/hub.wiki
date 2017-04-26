@@ -50,7 +50,7 @@ The numbers are the percent increase in the number of requests over normal opera
 |7|57.2|19|33.3|
 |8|62.5|18.5|33.3|
 
-We can see that the performance impact of Mod Ring increases as we increase the number of nodes, removing this from the competition.
+We can see that the performance impact of Mod Ring increases as we increase the number of nodes, removing this from the competition.   
 While Consistent Hashing decreases in impact for adding and removing nodes, the impact is constant at 33% for rolling restarts.   
 Equal Ranges decreases in impact as servers are added in both cases, though the impact is larger than Consistent Hashing for adding and removing nodes.   
 
@@ -59,19 +59,19 @@ Where do these performance impacts apply?
 
 ### Writes
 We will always write to the 3 available servers, and require that at least two of those writes succeed.
-If only two servers are available, we write to both.
+If only two servers are available, we write to both.   
 The number of writes will not be impacted by cluster changes, however, the servers responsible for the writes will change.
 
 ### Item Reads
-Based on the item key, we can determine the state of the cluster at the time that item was written.
+Based on the item key, we can determine the state of the cluster at the time that item was written.   
 Performance impacts will be minimal, as they will only apply during the small overlap periods.
 
 ### Time Specific Queries
-Second and Minute time queries will only have an impact during the overlap periods.
+Second and Minute time queries will only have an impact during the overlap periods.   
 Hour and Day queries are rare enough (<1% of total requests) to have a negligible impact.
 
 ### Direction Queries
-Direction queries include /next, /previous, /latest and /earliest
+Direction queries include /next, /previous, /latest and /earliest    
 Direction queries will be impacted, as we don't know how far into the cache we will need to go, and the lowest latency solution 
 is to query all possible servers simultaneously.
 
@@ -86,9 +86,9 @@ Our three production hub clusters have very different usage patterns.
 |Time Query|34%|0%|82%|
 |Direction Query|9%|71%|0%|
 
-Now we can estimate the increase in requests during a four node cluster rolling restart.
-To estimate the impact of the overlap periods, we will assume each one is one minute, so 5 events will be 5/60 = 8.3% over an hour.
-For a 25% impact (Equal Ranges), this is 2.1%.
+Now we can estimate the increase in requests during a four node cluster rolling restart.   
+To estimate the impact of the overlap periods, we will assume each one is one minute, so 5 events will be 5/60 = 8.3% over an hour.   
+For a 25% impact (Equal Ranges), this is 2.1%.   
 For a 33% impact (Consistent Hashing), this is 2.8%.  So not much in either case.
 
 |Equal Ranges|Cluster A|Cluster B|Cluster C|
@@ -107,7 +107,15 @@ For a 33% impact (Consistent Hashing), this is 2.8%.  So not much in either case
 |Direction Query|12%|95%|1%|
 |Increase|5.1%|23.9%|2.6%|
 
-The Equal Ranges scenario is the same result for both methods during the addition or removal of a 4th node.
+Adding and Removing a 4th node has the same impact for Equals Ranges and Consistent Hashing.
+
+|Consistent Hashing|Cluster A|Cluster B|Cluster C|
+|---|---|---|---| 
+|Write|17%|14%|11%|
+|Reads|39%|15%|6%|
+|Time Query|34%|0%|82%|
+|Direction Query|12%|89%|1%|
+|Increase|2.7%|17.8%|0.5%|
 
 ## Load Balancing
 
