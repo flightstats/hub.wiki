@@ -8,9 +8,17 @@ Every hour a [jenkins job](http://ops-jenkins01.cloud-east.dev/view/hub-v2/job/h
 
 ### Locust Testing
 We use [Locust.io](http://locust.io/) to generate load and perform some verifications
-* [Locust Dev](http://hub-node-tester.cloud-east.dev:8089/)
-* [Locust Int](http://hub-node-tester.cloud-east.staging:8089/)
 
+#### Dashboards
+##### PDX
+* [PDX Dev (Single)](http://hub-locust-single-01.pdx.dev.flightstats.io:8089/)
+* [PDX Dev (Batch)](http://hub-locust-batch-01.pdx.dev.flightstats.io:8089/)
+* [PDX Dev (Verifier)](http://hub-locust-verifier-01.pdx.dev.flightstats.io:8089/)
+##### IAD
+* [IAD Dev (Large)](http://hub-locust-large-01.iad.dev.flightstats.io:8089/)
+* [IAD Dev (Verifier)](http://hub-locust-verifier-01.iad.dev.flightstats.io:8089/)
+
+#### How the Locust testing works
 The [locust file](https://github.com/flightstats/hubv2/blob/master/src/test/load/read-write.py) has tasks which:
 * creates N channels
 * each channel have payload byte size 300 * N^2
