@@ -1,9 +1,44 @@
-To support the use case of more quickly extracting large volumes of data from the Hub for data analysis - and general optimization of reading/writing to the Hub, we will be deprecating the SINGLE (and also BOTH) storage options for channels.
+## Background
+SINGLE storage uses a unique object in S3 for every item inserted into the hub.  The S3 writes are done asynchronously after the write to Spoke.
+At 15 minute intervals, we verify that the items in Spoke match the items in S3, and any missing items are written.
 
-### The transition plan
+BATCH storage uses a minute Webhook to write an index object and a compressed batch of all the items in that minute.
 
-**Deprecate** SINGLE and BOTH - only allow BATCH.  Read strategy, always attempt to read the batch first, on 404, read single.  All new data will be batch.  Existing data can be batch or single but can still be read.  Backfill and deletion of single data can happen at our leisure.  This will improve read and write performance for all data from the time of the deployment of the change.
+The storage property is not relevant to Spoke.  Since we rely on Spoke for our [write guarantee](https://github.com/flightstats/hub/wiki/Sequential-Write-Use-Case), waiting for batches of items is not possible.
 
-**Backfill** - for channels that are both - traverse data set, creating batches where they don't already exist.   This will increase read performance for data written prior to the "deprecation" deployment. 
+## Comparison
 
-**Deletion** - eventually, we can remove single data.  This will not change performance, but will reduce S3 storage cost.  This is only interesting for channels with a long TTL as short TTL channel's single payloads will naturally expire in a reasonable time frame.
+Since we pay for each write to S3 (writes cost 12X more than reads), batching is cheaper for more than 2 items per minute.
+Since we compress all of the items for a minute together, we also get higher compression rates for batching.
+
+| items per minute | single writes | batch writes | batch savings |
+| --- | --- | --- | --- |
+| 0 | 0 | 0 | 0 |
+| 1 | 1 | 2 | 0.5 |
+| 10 | 10 | 2 | 5 |
+| 100 |	100	| 2 |50 |
+| 1000 | 1000 |2 |500 |
+| 10000	| 10000 | 2 | 5000 |
+
+Reads and queries items are a different story.  The vast majority of queries and reads are served exclusively by Spoke (most hubs have a 6 hour Spoke TTL).
+We recently implemented caching of BATCH reads from S3, so they now share the same scaling factor above as writes.
+
+## Moving forward
+To reduce costs, simplify the hub API, and generally improve performance, we plan to switch all channels to BATCH storage, and remove storage as a channel option.
+This will help support extracting large volumes of data from the Hub for analysis and replication.
+
+### Phase One
+
+* Make BATCH the default option
+* Change all SINGLE storage channels to BOTH
+* Change code to assume channels are BATCH
+
+These changes will allow us to test the impact of switching to BATCH, and revert if needed.
+
+### Phase Two
+
+* Remove the storage option
+* Change code to only attempt to read SINGLE as a last case
+
+During both phases, we can rewrite S3 SINGLE data to S3 BATCH data.  This will reduce storage costs, and increase performance.  
+This is not required, as SINGLE data will not be orphaned.
