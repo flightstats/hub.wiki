@@ -16,12 +16,13 @@ Since we compress all of the items for a minute together, we also get higher com
 | 0 | 0 | 0 | 0 |
 | 1 | 1 | 2 | 0.5 |
 | 10 | 10 | 2 | 5 |
-| 100 |	100	| 2 |50 |
+| 100 |	100 | 2 |50 |
 | 1000 | 1000 |2 |500 |
 | 10000	| 10000 | 2 | 5000 |
 
-Reads and queries items are a different story.  The vast majority of queries and reads are served exclusively by Spoke (most hubs have a 6 hour Spoke TTL).
-We recently implemented caching of BATCH reads from S3, so they now share the same scaling factor above as writes.
+Reads and queries items are a slightly different story.  All hub items are written to S3, however, many items may not be read from S3.  The vast majority of queries and reads are served exclusively by Spoke (most hubs have a 6 hour Spoke TTL).
+
+We recently implemented caching of BATCH reads from S3, so they now share the same scaling factor above as writes.  Batch queries have different performance characteristics depending on data rate, and are more efficient for higher throughput.
 
 ## Moving forward
 To reduce costs, simplify the hub API, and generally improve performance, we plan to switch all channels to BATCH storage, and remove storage as a channel option.
