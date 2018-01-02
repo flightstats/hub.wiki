@@ -33,6 +33,7 @@ This will help support extracting large volumes of data from the Hub for analysi
 * Make BATCH the default option
 * Change all SINGLE storage channels to BOTH
 * Change code to assume channels are BATCH
+* Keep historical channels (with a mutableTime) as SINGLE
 
 These changes will allow us to test the impact of switching to BATCH, and revert if needed.
 
